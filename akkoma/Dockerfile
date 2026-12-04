@@ -19,7 +19,7 @@ RUN mix deps.clean --all && mix clean
 RUN mix deps.get --only prod
 RUN mix release --path $TMPDIR/release
 
-FROM alpine:3.24.4 AS soapbox-frontend
+FROM alpine:3.25.0 AS soapbox-frontend
 ARG SOAPBOX_REF="main"
 # renovate: datasource=git-refs depName=https://gitlab.com/soapbox-pub/soapbox branch=main
 ARG SOAPBOX_COMMIT="ff6f99ef4748e97c4bbf1fbfb1e142daf2125d32"
@@ -33,7 +33,7 @@ RUN set -eux; \
     unzip -q /tmp/soapbox.zip -d /static.dist/frontends/soapbox/${SOAPBOX_REF}; \
     rm /tmp/soapbox.zip
 
-FROM alpine:3.24.4 AS akkoma-basic-alpine
+FROM alpine:3.25.0 AS akkoma-basic-alpine
 ARG AKKOMADIR="/akkoma"
 ARG TMPDIR="/tmp/akkoma"
 ARG SOAPBOX_REF="main"
